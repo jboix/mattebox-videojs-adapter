@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.vite/
+
+# testing
+coverage/
+__screenshots__/
+.vitest-attachments/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+*.log
+npm-debug.log*
+.pnpm-debug.log*
+
+# typescript
+*.tsbuildinfo
+
+# Intellij
+.idea
+
+# VisualStudioCode
+.vscode-test
+.vscode
+.history

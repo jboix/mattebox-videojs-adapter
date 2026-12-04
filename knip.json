@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/index.ts",
+    "src/html/index.ts",
+    "src/html/presets/*.ts",
+    "src/react/index.ts",
+    "src/react/presets/*.ts",
+    "demo/src/*.{ts,tsx}",
+    "demo/vite.config.ts",
+    "test/fixtures/server.ts"
+  ],
+  "project": [
+    "src/**/*.ts",
+    "demo/src/**/*.{ts,tsx}",
+    "examples/**/*.{ts,tsx}",
+    "test/**/*.{ts,tsx}"
+  ],
+  "ignoreDependencies": ["@arethetypeswrong/cli", "publint"],
+  "ignoreExportsUsedInFile": true
+}

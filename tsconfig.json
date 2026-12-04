@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noEmitHelpers": true,
+    "importHelpers": false,
+    "noEmit": true,
+    // The declaration files of Video.js 10.9 do not pass a strict check on their own.
+    "skipLibCheck": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    // The demo imports the package by its name. The name resolves to the source.
+    "paths": {
+      "@mattebox/videojs": ["./src/index.ts"],
+      "@mattebox/videojs/html": ["./src/html/index.ts"],
+      "@mattebox/videojs/html/*": ["./src/html/presets/*.ts"],
+      "@mattebox/videojs/react": ["./src/react/index.ts"],
+      "@mattebox/videojs/react/*": ["./src/react/presets/*.ts"]
+    }
+  },
+  "include": ["src", "test", "demo", "examples", "vitest.config.ts"],
+  "exclude": ["demo/dist", "test/fixtures/streams"]
+}

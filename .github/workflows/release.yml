@@ -1,0 +1,65 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # The release environment holds the bot's secrets, so only a job that
+    # names it can mint the token, and npm can require it of the publish.
+    environment: release
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - name: Mint the release bot token
+        id: bot-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+          token: ${{ steps.bot-token.outputs.token }}
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: pnpm
+
+      - name: Update npm (trusted publishing needs npm 11.5.1 or later)
+        run: npm install -g npm@^11.5.1
+
+      # HUSKY=0 keeps the `prepare` script from installing the git hooks.
+      # With the hooks installed, the push by @semantic-release/git runs
+      # pre-push, which runs `pnpm run verify` a second time, and a failure
+      # there refuses the release push. The verify step below is the gate.
+      - name: Install dependencies
+        env:
+          HUSKY: '0'
+        run: pnpm install --frozen-lockfile
+
+      - name: Install browsers
+        uses: ./.github/actions/playwright-browsers
+
+      - name: Verify the gates one last time
+        run: pnpm run verify
+
+      # semantic-release and its plugins are dev dependencies, so the
+      # release runs the exact versions in pnpm-lock.yaml, installed above
+      # with --frozen-lockfile, rather than whatever the registry serves
+      # at run time.
+      - name: Semantic Release (version commit + tag + Release + npm via OIDC)
+        env:
+          GITHUB_TOKEN: ${{ steps.bot-token.outputs.token }}
+        run: pnpm exec semantic-release

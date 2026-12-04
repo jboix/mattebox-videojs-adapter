@@ -1,0 +1,15 @@
+[
+  {
+    "chapter": 1,
+    "start-time": 0,
+    "duration": 16,
+    "titles": [{ "language": "en", "title": "Opening" }]
+  },
+  {
+    "chapter": 2,
+    "start-time": 16,
+    "duration": 16,
+    "titles": [{ "language": "en", "title": "Middle" }]
+  },
+  { "chapter": 3, "start-time": 32, "titles": [{ "language": "en", "title": "Ending" }] }
+]

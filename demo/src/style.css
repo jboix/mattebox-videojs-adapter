@@ -1,0 +1,1147 @@
+/*
+ * The page has the look of the Mattebox demos: warm paper, charcoal and
+ * vermilion, square panels with a heavier top edge, Barlow for text and
+ * JetBrains Mono for values. The player is in the middle. The engine panel is
+ * on its right, and the code and the events are under it.
+ *
+ * Two themes. The switch in the masthead picks one, or the page follows the
+ * system.
+ */
+
+:root {
+  color-scheme: light;
+
+  --ground: #f3ede4;
+  --panel: #fbf8f3;
+  --field: #ffffff;
+  --ink: #2b2b30;
+  --ink-soft: #5f5c5a;
+  --rule: #c9bfae;
+  /* Focus, selection and form controls. */
+  --accent: #b23a23;
+  --hinge: #2b2b30;
+
+  /* A value that is fine. */
+  --claim: #1f5e38;
+  /* A value that is an error. */
+  --tally: #b23a23;
+
+  --code: #2b2b30;
+  --code-ink: #e9e3d9;
+
+  --step: 0.75rem;
+  --flag-right: 24rem;
+
+  --sans: "Barlow", system-ui, sans-serif;
+  --condensed: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* The chevron of every select, drawn here so it sits where the padding says. */
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232b2b30' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #1c1c20;
+    --panel: #24242a;
+    --field: #2b2b30;
+    --ink: #f3ede4;
+    --ink-soft: #aaa49a;
+    --rule: #3a3a41;
+    --accent: #f08068;
+    --hinge: #4a4a52;
+    --claim: #9fd3ad;
+    --tally: #f08068;
+    --code: #141417;
+    --code-ink: #e9e3d9;
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f3ede4' stroke-width='1.6'/%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #1c1c20;
+  --panel: #24242a;
+  --field: #2b2b30;
+  --ink: #f3ede4;
+  --ink-soft: #aaa49a;
+  --rule: #3a3a41;
+  --accent: #f08068;
+  --hinge: #4a4a52;
+  --claim: #9fd3ad;
+  --tally: #f08068;
+  --code: #141417;
+  --code-ink: #e9e3d9;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f3ede4' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+/* The page is an app shell: the masthead stays, and the two regions under it
+   scroll on their own, so the picture and the engine panel each keep their place. */
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1rem / 1.45 var(--sans);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The masthead */
+
+.masthead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--step) * 1.5);
+  padding: 0.5rem calc(var(--step) * 2);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The mark leads to the website of the engine. */
+.home {
+  display: flex;
+  flex: none;
+}
+
+.logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+}
+
+.masthead h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--condensed);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.chooser,
+.theme-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: transparent;
+}
+
+/* The theme toggle is an icon alone, the size of the repository link beside it. */
+.theme-toggle {
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.chooser:hover,
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.chooser svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* The repository, as the mark alone. */
+.github {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+}
+
+.github:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.github svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+/* The layout */
+
+.rig {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--flag-right);
+  grid-template-areas: "frame right";
+  gap: calc(var(--step) * 2);
+  padding: calc(var(--step) * 2);
+  align-items: stretch;
+}
+
+/* Each region scrolls on its own, and the scrollbar gutter is kept so the
+   width does not change with the content. */
+.frame,
+.flag-right {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.frame {
+  grid-area: frame;
+  padding-right: var(--step);
+}
+
+.flag-right {
+  grid-area: right;
+}
+
+.flag-bottom {
+  margin-top: calc(var(--step) * 2);
+}
+
+.flag {
+  padding: calc(var(--step) * 1.5) calc(var(--step) * 1.5) calc(var(--step) * 2);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--hinge);
+  min-width: 0;
+}
+
+.flag-head {
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--step);
+  margin-bottom: var(--step);
+}
+
+/* A second heading in one panel. */
+.flag-next {
+  margin-top: calc(var(--step) * 2);
+  padding-top: calc(var(--step) * 1.5);
+  border-top: 1px solid var(--rule);
+}
+
+.flag h2 {
+  margin: 0;
+  padding: 0;
+  font-family: var(--condensed);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.flag h3 {
+  margin: calc(var(--step) * 1.5) 0 0.35rem;
+  font-family: var(--condensed);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* The player. The skin fills the player, and the player keeps the shape of the video. */
+
+.watch {
+  /* The page has square corners, so the skin has them too. */
+  --media-border-radius: 0;
+  --media-video-border-radius: 0;
+  background: #000;
+  border: 1px solid var(--rule);
+}
+
+.watch video-player,
+.watch video-skin,
+.watch live-video-player,
+.watch live-video-skin,
+.watch .skin {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  /* A tall frame would push the code and the events off the screen. */
+  max-height: 72vh;
+}
+
+.status {
+  margin: 0.5rem 0 0;
+  min-height: 1.4em;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.status.ok {
+  color: var(--claim);
+}
+
+.status.bad {
+  color: var(--tally);
+}
+
+/* Fields, shared by every panel. They sit in a layer, declared before the layers of the
+   Video.js skin: the React skin renders in the page, and its own rules for its buttons
+   then win over these. */
+@layer page {
+  select,
+  input,
+  button {
+    font: inherit;
+    color: var(--ink);
+    padding: 0.45rem 0.6rem;
+    background: var(--field);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    min-width: 0;
+  }
+
+  input::placeholder {
+    color: var(--ink-soft);
+    opacity: 0.8;
+  }
+
+  select {
+    appearance: none;
+    /* A long option is cut at the field: WebKit otherwise widens the page by it. */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 2.2rem;
+    background-image: var(--chevron);
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 0.75rem 0.5rem;
+  }
+
+  button {
+    font-family: var(--condensed);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:hover {
+    border-color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}
+
+.row {
+  display: flex;
+  gap: var(--step);
+  margin-top: var(--step);
+}
+
+.grow {
+  flex: 1;
+}
+
+.hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.hint.bad {
+  color: var(--tally);
+}
+
+.hint code,
+.field code {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: var(--step);
+  font-size: 0.9375rem;
+}
+
+.field > span {
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select {
+  width: 100%;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem calc(var(--step) * 1.5);
+  margin-top: 0.35rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+/* What the engine reports, term beside value. */
+.readout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.3rem var(--step);
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.readout dt {
+  color: var(--ink-soft);
+}
+
+.readout dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.readout dd.bad {
+  color: var(--tally);
+}
+
+/* The stages of the engine on the page, folded until asked for. */
+.fold {
+  margin-top: var(--step);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.fold summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--condensed);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold summary:hover {
+  color: var(--accent);
+}
+
+.chevron {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  transform: rotate(-90deg);
+}
+
+.fold[open] .chevron {
+  transform: none;
+}
+
+.fold-note {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.fold-body {
+  padding-bottom: var(--step);
+}
+
+/* A two-way switch: the tabs of the chooser, and the HTML and React pages. */
+.segments {
+  flex: none;
+  display: flex;
+}
+
+.segment {
+  padding: 0.25rem 0.7rem;
+  font-family: var(--condensed);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.segment + .segment {
+  border-left: 0;
+}
+
+.segment:hover {
+  border-color: var(--ink);
+}
+
+.segment[aria-selected="true"],
+.segment[aria-current="page"] {
+  background: var(--ink);
+  color: var(--ground);
+  border-color: var(--ink);
+}
+
+/* The chooser: one dialog, one size, whichever tab shows. */
+
+#content-dialog {
+  width: min(58rem, calc(100vw - 2rem));
+  height: min(38rem, calc(100vh - 2rem));
+  margin: auto;
+  padding: 0;
+  display: none;
+  flex-direction: column;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--hinge);
+}
+
+#content-dialog[open] {
+  display: flex;
+}
+
+#content-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#content-dialog .flag-head {
+  flex: none;
+  margin: 0;
+  padding: calc(var(--step) * 1.5) calc(var(--step) * 2) var(--step);
+  border-bottom: 1px solid var(--rule);
+}
+
+#content-dialog .flag-head h2 {
+  margin: 0 auto 0 0;
+  font-family: var(--condensed);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#content-dialog [role="tabpanel"] {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 calc(var(--step) * 2) calc(var(--step) * 2);
+}
+
+#content-dialog [role="tabpanel"][hidden] {
+  display: none;
+}
+
+#close-content {
+  padding: 0.3rem 0.6rem;
+}
+
+/* The list takes the room the dialog has, and scrolls inside, so the form under it stays in view. */
+.picks {
+  flex: 1;
+  min-height: 8rem;
+  list-style: none;
+  margin: var(--step) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--rule);
+}
+
+/* One heading per group, which stays in view while its list scrolls. */
+.picks-group {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--step);
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--ground);
+  border-bottom: 1px solid var(--rule);
+}
+
+.picks-group span {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.picks ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.picks button {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.picks button:hover,
+.picks button:focus-visible {
+  background: var(--ground);
+}
+
+/* The pick that plays, marked on its edge. */
+.picks li.current button {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.result-title {
+  display: block;
+}
+
+.result-meta {
+  display: block;
+  margin-top: 0.15rem;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What a stream carries, so a reader finds the one with MPEG-TS or DRM. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.tags:empty {
+  display: none;
+}
+
+.tag {
+  padding: 0 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+/* A stage the page added to the preset. */
+.tag.added {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* The event log: a console, dark in both themes, one row per line. */
+.log-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.log-count {
+  margin-right: auto;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.log-button {
+  padding: 0.15rem 0.55rem;
+  font-size: 0.875rem;
+}
+
+.log-lines {
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  height: 16rem;
+  overflow-y: auto;
+  background: var(--code);
+  color: var(--code-ink);
+  font: 0.75rem / 1.5 var(--mono);
+  resize: vertical;
+}
+
+.log-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  padding: 0.1rem 0.6rem;
+  border-bottom: 1px solid rgba(233, 227, 217, 0.07);
+}
+
+.log-row:hover {
+  background: rgba(233, 227, 217, 0.06);
+}
+
+.log-time {
+  flex: none;
+  color: rgba(233, 227, 217, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.log-kind {
+  flex: none;
+  color: #9fd3ad;
+}
+
+.log-text {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lvl-warn .log-kind,
+.lvl-warn .log-text {
+  color: #f5c518;
+}
+
+.lvl-error .log-kind,
+.lvl-error .log-text {
+  color: #f08068;
+}
+
+/* Expand: the same lines, as large as the window allows. */
+.log-dialog {
+  width: calc(100vw - 2rem);
+  max-width: 72rem;
+  height: calc(100vh - 4rem);
+  margin: auto;
+  padding: 0;
+  display: none;
+  flex-direction: column;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--hinge);
+}
+
+.log-dialog[open] {
+  display: flex;
+}
+
+.log-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.log-head {
+  display: flex;
+  align-items: center;
+  gap: var(--step);
+  flex: none;
+  margin: 0;
+  padding: calc(var(--step) * 1.25) calc(var(--step) * 1.5);
+  border-bottom: 1px solid var(--rule);
+}
+
+.log-title {
+  margin: 0;
+  font-family: var(--condensed);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.log-dialog .log-filter {
+  flex: 1;
+  max-width: 20rem;
+  margin-left: auto;
+}
+
+.log-dialog .log-count {
+  margin-right: 0;
+}
+
+.log-dialog .log-lines {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  font-size: 0.8125rem;
+  resize: none;
+}
+
+/* The code panel: the files for the choice on the page. The tab of the open file joins its code. */
+#code {
+  margin-top: var(--step);
+}
+
+.code-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.4rem var(--step);
+  flex-wrap: wrap-reverse;
+}
+
+.code-tabs {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.code-tab {
+  flex: none;
+  padding: 0.45rem 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  background: transparent;
+  border-color: transparent;
+  border-bottom: 0;
+}
+
+.code-tab:hover {
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.code-tab[aria-selected="true"] {
+  color: var(--code-ink);
+  background: var(--code);
+  border-color: var(--code);
+}
+
+/* The outline stays inside the tab: the list cuts what goes over its edge. */
+.code-tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.code-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+  margin-left: auto;
+}
+
+.code-button {
+  padding: 0.15rem 0.55rem;
+  font-size: 0.875rem;
+}
+
+/* Dark in both themes, as the event log is. */
+.code-pane {
+  background: var(--code);
+  color: var(--code-ink);
+
+  /* The colours of the code. Each one has a contrast of 4.5 to 1 or more on both backgrounds. */
+  --syntax-comment: #a59e92;
+  --syntax-punctuation: #c2bbb0;
+  --syntax-keyword: #f08a73;
+  --syntax-string: #9fd3ad;
+  --syntax-constant: #e8b667;
+  --syntax-function: #8ec5ea;
+  --syntax-type: #c9b6f2;
+  --syntax-tag: #f08a73;
+  --syntax-attribute: #e8b667;
+  --syntax-property: #8ec5ea;
+}
+
+.code-about {
+  margin: 0;
+  padding: 0.55rem calc(var(--step) * 1.25);
+  font-size: 0.875rem;
+  color: var(--syntax-punctuation);
+  border-bottom: 1px solid rgba(233, 227, 217, 0.12);
+}
+
+.code-about a {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--code-ink);
+}
+
+.code-view {
+  height: 26rem;
+  margin: 0;
+  padding: var(--step) 0;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  counter-reset: line;
+  /* Each character shows as it is typed: no arrow for the end of a comment. */
+  font-variant-ligatures: none;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.code-view:focus-visible {
+  outline-offset: -2px;
+}
+
+.code-view code {
+  font: inherit;
+}
+
+.code-line {
+  padding-right: calc(var(--step) * 1.5);
+}
+
+/* The number of the line. It stays in view when a long line scrolls sideways. */
+.code-line::before {
+  counter-increment: line;
+  content: counter(line);
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  width: 3.5rem;
+  padding-right: 1rem;
+  text-align: right;
+  color: rgba(233, 227, 217, 0.6);
+  background: var(--code);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* One column on a narrow screen, and the page scrolls as a whole. */
+@media (max-width: 64rem) {
+  html,
+  body,
+  #app {
+    height: auto;
+  }
+
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--ground);
+  }
+
+  .rig {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "frame"
+      "right";
+  }
+
+  .frame,
+  .flag-right {
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+
+  /* The room for the scrollbar of the frame, which the page now has instead. */
+  .frame {
+    padding-right: 0;
+  }
+}
+
+/* A phone. The picture takes the whole width, and the masthead keeps one row. */
+@media (max-width: 40rem) {
+  .masthead {
+    position: static;
+    gap: calc(var(--step) * 0.75);
+    padding: 0.5rem var(--step);
+  }
+
+  /* The title gives way before the buttons do. */
+  .masthead h1 {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .chooser span {
+    display: none;
+  }
+
+  /* A narrower column of line numbers leaves the width to the code. */
+  .code-line::before {
+    width: 2.5rem;
+    padding-right: 0.75rem;
+  }
+
+  .rig {
+    display: block;
+    padding: 0 0 calc(var(--step) * 2);
+  }
+
+  .watch {
+    border-right: 0;
+    border-left: 0;
+  }
+
+  .status {
+    padding: 0 var(--step);
+  }
+
+  .flag,
+  .flag-bottom {
+    margin: calc(var(--step) * 2) var(--step) 0;
+  }
+
+  #content-dialog [role="tabpanel"] {
+    padding: 0 var(--step) var(--step);
+  }
+
+  /* The fields of a form stack, so each one keeps a readable width. */
+  #content-dialog .row.wraps {
+    flex-wrap: wrap;
+  }
+
+  #content-dialog .row.wraps > .grow {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle,
+  .chooser,
+  .segment {
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+}
+
+#dvr > div:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#dvr button {
+  margin-left: auto;
+}
+
+.install-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.2rem 0.2rem 0.2rem var(--step);
+  margin: var(--step) 0 calc(1.5 * var(--step));
+  background: var(--code);
+  color: var(--code-ink);
+  font: 0.8125rem / 1.6 var(--mono);
+}
+
+.install-line span,
+#install {
+  align-self: start;
+  padding-block: 0.725rem;
+}
+
+.install-line span {
+  color: #f08a73;
+  user-select: none;
+}
+
+#install {
+  font: inherit;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+#copy-install {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+
+#copy-install:hover,
+#copy-install:focus-visible {
+  background: rgb(255 255 255 / 12%);
+  outline-offset: -2px;
+}
+
+#copy-install.copied {
+  color: #9fd3ad;
+}
+
+#copy-install:not(.copied) svg > path,
+#copy-install.copied g {
+  display: none;
+}
+
+#install-feedback {
+  font-size: 0.875rem;
+  color: var(--tally);
+}
+
+.install-line:has(.copied) + #install-feedback {
+  position: absolute;
+  clip-path: inset(50%);
+}
