@@ -40,7 +40,8 @@ latency.
 | `full`        | LL-HLS + LL-DASH | yes     | yes |
 
 A preset entry adds the stages of its preset to your bundle and no others.
-The chart in the [README](../../README.md) gives the size of each one.
+See [Size per preset](https://mattebox.ch/docs/engine/presets-and-stages/#size-per-preset)
+for the size of each engine preset.
 
 An HTML preset entry registers `<mattebox-video>` when it is imported. The
 first registration of a tag stays, so import one preset entry per page.
@@ -124,6 +125,22 @@ media.attach(document.querySelector('video'));
 - Another adapter of this package can attach the element in the step of the detach.
 - Wait one microtask after `detach` before you give the element to other code.
 - `sourceChildren` takes a list of `{ src, type }` to choose from. See [chapter 04](04-sources-and-drm.md#source-children).
+
+## Entry points
+
+| Import                             | You get                                                               |
+| ---------------------------------- | --------------------------------------------------------------------- |
+| `@mattebox/videojs`                | `createMatteboxAdapter`, `MatteboxAdapter` and the types              |
+| `@mattebox/videojs/html`           | `defineMatteboxVideo({ stages, config, tag })`, `defineMatteboxAudio` |
+| `@mattebox/videojs/html/<preset>`  | `<mattebox-video>` registered with that engine preset, at import time |
+| `@mattebox/videojs/react`          | `createMatteboxVideo({ stages, config })`, `createMatteboxAudio`      |
+| `@mattebox/videojs/react/<preset>` | A `MatteboxVideo` component with that engine preset                   |
+
+Only the `html/<preset>` entries have an import-time effect. Every other
+entry registers nothing, and every entry can be imported on a server.
+
+`defineMatteboxAudio` and `createMatteboxAudio` give an `<audio>` for the
+audio player of Video.js. See [chapter 10](10-audio.md).
 
 ## Example
 
