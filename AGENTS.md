@@ -82,7 +82,6 @@ pnpm depcruise src
 pnpm knip
 pnpm build && pnpm run check:emit && pnpm run check:side-effects
 pnpm size-limit
-pnpm run check:size-chart              # after pnpm run size-chart, when bundle sizes changed
 pnpm run check:package
 pnpm vitest run --project=node
 pnpm vitest run --project=browser

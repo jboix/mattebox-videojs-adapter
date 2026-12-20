@@ -50,8 +50,6 @@ jobs:
         run: pnpm run check:side-effects
       - name: Size budgets
         run: pnpm exec size-limit
-      - name: Size chart current
-        run: pnpm run check:size-chart
       - name: Package validation
         run: pnpm run check:package
       - name: Install browsers

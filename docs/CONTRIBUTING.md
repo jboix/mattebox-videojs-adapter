@@ -26,7 +26,6 @@ pnpm run verify    # everything CI checks
 | `pnpm run check:emit`         | scripts/check-emit.mjs        | Banned TS constructs, imports that are not peers              |
 | `pnpm run check:side-effects` | scripts/side-effect-audit.mjs | Every entry imports in Node, only preset entries register     |
 | `pnpm exec size-limit`        | size-limit                    | The budgets in `.size-limit.cjs`, min+gzip                    |
-| `pnpm run check:size-chart`   | size-chart --check            | Checks the generated SVGs against the current build           |
 | `pnpm run check:package`      | scripts/check-package.mjs     | Checks entry points and bundles isolated consumer apps        |
 | `pnpm run demo:build`         | Vite                          | The demo builds                                               |
 | `pnpm run check:demo`         | Playwright                    | Checks the built HTML and React pages against local streams   |

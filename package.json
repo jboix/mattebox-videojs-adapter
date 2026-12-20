@@ -72,7 +72,7 @@
   "scripts": {
     "prepare": "husky",
     "clean": "rm -rf dist",
-    "verify": "pnpm run lint && pnpm run docs:check && pnpm run typecheck && pnpm run depcruise && pnpm run knip && pnpm run build && pnpm run check:emit && pnpm run check:side-effects && pnpm exec size-limit && pnpm run check:size-chart && pnpm run check:package && pnpm run demo:build && pnpm run check:demo && pnpm run test",
+    "verify": "pnpm run lint && pnpm run docs:check && pnpm run typecheck && pnpm run depcruise && pnpm run knip && pnpm run build && pnpm run check:emit && pnpm run check:side-effects && pnpm exec size-limit && pnpm run check:package && pnpm run demo:build && pnpm run check:demo && pnpm run test",
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
     "lint": "biome ci .",
     "typecheck": "tsc --noEmit",
@@ -85,8 +85,6 @@
     "check:emit": "node scripts/check-emit.mjs",
     "check:side-effects": "node scripts/side-effect-audit.mjs",
     "check:package": "node scripts/check-package.mjs && node scripts/check-consumers.mjs",
-    "check:size-chart": "node scripts/size-chart.mjs --check",
-    "size-chart": "node scripts/size-chart.mjs",
     "fixtures": "bash scripts/gen-fixtures.sh",
     "demo": "vite demo",
     "check:demo": "node scripts/check-demo.mjs",
