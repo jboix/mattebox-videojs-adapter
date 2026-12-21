@@ -32,8 +32,8 @@ defineMatteboxVideo({
 - Scrub images that you load with `engine.thumbnails.load()` reach Video.js the same way.
 - A live DASH image track with no end gives no scrub images. The engine cannot list its tiles.
 
-See [Chapters](https://github.com/jboix/mattebox/blob/main/docs/guide/15-chapters.md)
-and [Thumbnails](https://github.com/jboix/mattebox/blob/main/docs/guide/10-thumbnails.md)
+See [Chapters](https://mattebox.ch/docs/engine/chapters/)
+and [Thumbnails](https://mattebox.ch/docs/engine/thumbnails/)
 in the Mattebox guide.
 
 ## From a file

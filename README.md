@@ -108,6 +108,7 @@ This version does not do these things. Each one needs work in this package.
 ## Documentation
 
 - [Guide](docs/guide/README.md): how to use the package, one chapter per topic.
+- [mattebox.ch](https://mattebox.ch/docs/videojs/): the guide on the website.
 - [Live streams](docs/guide/05-what-videojs-receives.md#the-live-player-of-videojs): the live player of Video.js, and an [optional DVR slider](docs/guide/09-live-seek-bar.md).
 - [Examples](examples/README.md): the stock skins by stream type and a seek bar for live streams, to copy.
 - [Limits](docs/guide/08-limits.md): what the package depends on and where it guesses.

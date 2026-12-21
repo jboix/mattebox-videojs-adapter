@@ -18,7 +18,7 @@
     "type": "git",
     "url": "git+https://github.com/jboix/mattebox-videojs-adapter.git"
   },
-  "homepage": "https://github.com/jboix/mattebox-videojs-adapter#readme",
+  "homepage": "https://mattebox.ch/docs/videojs/",
   "bugs": {
     "url": "https://github.com/jboix/mattebox-videojs-adapter/issues"
   },

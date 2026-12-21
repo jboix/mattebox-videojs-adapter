@@ -33,18 +33,18 @@ defineMatteboxVideo({ stages: () => hls.stages({ stages: [trickPlay()] }) });
 
 ## What you reach
 
-| Feature             | Through                     | Stage                 | Mattebox guide                                                                                      |
-| ------------------- | --------------------------- | --------------------- | --------------------------------------------------------------------------------------------------- |
-| Quality constraints | `engine.quality.constrain`  | none                  | [Quality and ABR](https://github.com/jboix/mattebox/blob/main/docs/guide/05-quality-and-abr.md)     |
-| Trick play          | `engine.trick`              | `trick-play`          | [Trick play](https://github.com/jboix/mattebox/blob/main/docs/guide/16-trick-play.md)               |
-| Transcript          | `engine.transcript`         | `transcript`          | [Audio and text](https://github.com/jboix/mattebox/blob/main/docs/guide/06-audio-and-text.md)       |
-| Timed metadata      | `engine.metadata`           | `timed-metadata`      | [Audio and text](https://github.com/jboix/mattebox/blob/main/docs/guide/06-audio-and-text.md)       |
-| Wall clock time     | `engine.pdt`                | `pdt`                 | [Live streaming](https://github.com/jboix/mattebox/blob/main/docs/guide/04-live-streaming.md)       |
-| Latency             | `engine.live.latency`       | a live protocol stage | [Live streaming](https://github.com/jboix/mattebox/blob/main/docs/guide/04-live-streaming.md)       |
-| Catch-up            | the stage options           | `live-catchup`        | [Live streaming](https://github.com/jboix/mattebox/blob/main/docs/guide/04-live-streaming.md)       |
-| Stats and the trace | `engine.stats`              | none                  | [Diagnostics](https://github.com/jboix/mattebox/blob/main/docs/guide/12-diagnostics.md)             |
-| Preload             | `engine.preload(url)`       | none                  | [Getting started](https://github.com/jboix/mattebox/blob/main/docs/guide/01-getting-started.md)     |
-| Events              | `engine.on(name, listener)` | none                  | [Events and errors](https://github.com/jboix/mattebox/blob/main/docs/guide/09-events-and-errors.md) |
+| Feature             | Through                     | Stage                 | Mattebox guide                                                          |
+| ------------------- | --------------------------- | --------------------- | ----------------------------------------------------------------------- |
+| Quality constraints | `engine.quality.constrain`  | none                  | [Quality and ABR](https://mattebox.ch/docs/engine/quality-and-abr/)     |
+| Trick play          | `engine.trick`              | `trick-play`          | [Trick play](https://mattebox.ch/docs/engine/trick-play/)               |
+| Transcript          | `engine.transcript`         | `transcript`          | [Audio and text](https://mattebox.ch/docs/engine/audio-and-text/)       |
+| Timed metadata      | `engine.metadata`           | `timed-metadata`      | [Audio and text](https://mattebox.ch/docs/engine/audio-and-text/)       |
+| Wall clock time     | `engine.pdt`                | `pdt`                 | [Live streaming](https://mattebox.ch/docs/engine/live-streaming/)       |
+| Latency             | `engine.live.latency`       | a live protocol stage | [Live streaming](https://mattebox.ch/docs/engine/live-streaming/)       |
+| Catch-up            | the stage options           | `live-catchup`        | [Live streaming](https://mattebox.ch/docs/engine/live-streaming/)       |
+| Stats and the trace | `engine.stats`              | none                  | [Diagnostics](https://mattebox.ch/docs/engine/diagnostics/)             |
+| Preload             | `engine.preload(url)`       | none                  | [Getting started](https://mattebox.ch/docs/engine/getting-started/)     |
+| Events              | `engine.on(name, listener)` | none                  | [Events and errors](https://mattebox.ch/docs/engine/events-and-errors/) |
 
 ## Wall clock time
 

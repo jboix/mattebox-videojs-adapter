@@ -16,6 +16,6 @@ first one for your framework, then use the table.
 | [09 A seek bar for live streams](09-live-seek-bar.md)           | An optional clock and DVR slider below the player                       |
 | [10 An audio player](10-audio.md)                               | `<mattebox-audio>` and `MatteboxAudio` in the audio player of Video.js  |
 
-The [Mattebox guide](https://github.com/jboix/mattebox/blob/main/docs/guide/README.md)
+The [Mattebox guide](https://mattebox.ch/docs/engine/)
 covers the engine itself. The [Video.js documentation](https://videojs.org/docs)
 covers the player, the skins and the store.

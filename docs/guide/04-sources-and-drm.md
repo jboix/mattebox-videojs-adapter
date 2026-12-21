@@ -188,7 +188,7 @@ defineMatteboxVideo({
 });
 ```
 
-The [DRM chapter of the Mattebox guide](https://github.com/jboix/mattebox/blob/main/docs/guide/07-drm.md)
+The [DRM chapter of the Mattebox guide](https://mattebox.ch/docs/engine/drm/)
 lists every option of `eme-core`.
 
 ## Engine options
