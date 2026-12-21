@@ -14,6 +14,9 @@ element for HTML and a media component for React. The player, the store and
 the skins of Video.js drive them as they drive a `<video>`. You keep your
 player and replace the media inside it.
 
+Try it in the [demo](https://videojs.mattebox.ch/). You choose a stream and a
+preset, and the page shows the code to copy.
+
 ## Quick start
 
 ### HTML
@@ -108,6 +111,7 @@ This version does not do these things. Each one needs work in this package.
 ## Documentation
 
 - [Guide](docs/guide/README.md): how to use the package, one chapter per topic.
+- [Demo](https://videojs.mattebox.ch/): streams and presets to try in the browser, in HTML and in React.
 - [mattebox.ch](https://mattebox.ch/docs/videojs/): the guide on the website.
 - [Live streams](docs/guide/05-what-videojs-receives.md#the-live-player-of-videojs): the live player of Video.js, and an [optional DVR slider](docs/guide/09-live-seek-bar.md).
 - [Examples](examples/README.md): the stock skins by stream type and a seek bar for live streams, to copy.
@@ -115,8 +119,8 @@ This version does not do these things. Each one needs work in this package.
 - [Mattebox documentation](https://mattebox.ch/docs/engine/): the engine, its stages and its configuration.
 - [Video.js documentation](https://videojs.org/docs): the player, the skins and the store.
 
-To try the demo, clone the repository and run `pnpm install` and
-`pnpm run demo`. It has an HTML page and a React page.
+To run the demo yourself, clone the repository and run `pnpm install` and
+`pnpm run demo`.
 
 ## Contributing
 
