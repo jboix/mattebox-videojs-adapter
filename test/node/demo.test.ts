@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { crc32 } from 'node:zlib';
 import type { MatteboxSource } from '@mattebox/videojs';
 import { describe, expect, it } from 'vitest';
+import { streamsOf } from '../../demo/src/catalogue.js';
 import { htmlProject } from '../../demo/src/html-project.js';
 import type { Composition } from '../../demo/src/presets.js';
 import { DEFAULT_PRESET, suggestedPreset } from '../../demo/src/presets.js';
@@ -167,4 +168,19 @@ it('opens full by default and preserves an explicit HLS selection in links', () 
   const selected = readState('?preset=hls');
   expect(selected.preset).toBe('hls');
   expect(readState(writeState(selected)).preset).toBe('hls');
+});
+
+describe('the streams of the chooser', () => {
+  const live = (mode: string): number =>
+    streamsOf(mode).filter((entry) => entry.url.startsWith('/live/')).length;
+
+  it('lists the local live streams where the demo server writes their playlists', () => {
+    expect(live('development')).toBe(2);
+    expect(live('production')).toBe(2);
+  });
+
+  it('leaves the local live streams out of the published site, which has no server', () => {
+    expect(live('pages')).toBe(0);
+    expect(streamsOf('pages')[0]).toBe(streamsOf('production')[0]);
+  });
 });

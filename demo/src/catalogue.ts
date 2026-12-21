@@ -80,7 +80,7 @@ const LIVESIM = 'https://livesim2.dashif.org/livesim2';
 const APPLE = 'https://devstreaming-cdn.apple.com/videos/streaming/examples';
 const BITMOVIN = 'https://bitdash-a.akamaihd.net/content/MI201109210084_1';
 
-export const STREAMS: readonly StreamEntry[] = [
+const ALL: readonly StreamEntry[] = [
   {
     group: 'Local',
     label: 'HLS, three renditions, two audio languages, three subtitle languages',
@@ -272,3 +272,14 @@ export const STREAMS: readonly StreamEntry[] = [
     note: 'Every browser with EME has ClearKey, so this stream plays where Widevine does not.',
   },
 ];
+
+/**
+ * The streams a build lists. The published demo is a static site, built with
+ * the Vite mode `pages`: it has the stream files and no server that writes
+ * the local live playlists.
+ */
+export function streamsOf(mode: string): readonly StreamEntry[] {
+  return mode === 'pages' ? ALL.filter((entry) => !entry.url.startsWith('/live/')) : ALL;
+}
+
+export const STREAMS = streamsOf(import.meta.env.MODE);

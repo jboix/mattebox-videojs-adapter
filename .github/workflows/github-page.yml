@@ -1,0 +1,50 @@
+name: GitHub Page
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: github-page
+  cancel-in-progress: false
+
+jobs:
+  github-page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: pnpm
+      # HUSKY=0 keeps the `prepare` script from installing the git hooks,
+      # so the push of the built site cannot run pre-push.
+      - name: Install dependencies
+        env:
+          HUSKY: '0'
+        run: pnpm install --frozen-lockfile
+      # The site is static. The mode `pages` leaves out the local live
+      # streams, whose playlists the demo server writes at each request.
+      - name: Build demo
+        run: pnpm run demo:build --mode pages --base=/
+      # The demo server reads the local streams from the test fixtures. The
+      # site serves the same files under the same address.
+      - name: Add the test streams to the site
+        run: cp -R test/fixtures/streams demo/dist/streams
+      # GitHub Pages reads the custom domain from this file on the published branch.
+      - name: Name the domain
+        run: echo videojs.mattebox.ch > demo/dist/CNAME
+      - name: Deploy GitHub Page 🚀
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # releases/v4
+        with:
+          branch: gh-pages
+          folder: demo/dist
+          force: false
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

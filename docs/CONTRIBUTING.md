@@ -37,6 +37,11 @@ test streams of this repository, an SRG SSR programme you search for, or a URL
 you type. You choose the preset on the page, and the page shows what the engine
 reports. The test streams play without a network.
 
+The GitHub Page workflow publishes the demo at
+[videojs.mattebox.ch](https://videojs.mattebox.ch/) on each push to `main`.
+The site is static, so it builds with `--mode pages`, which leaves out the
+two local live streams. The demo server writes their playlists at each request.
+
 The code panel starts with one file. `demo/src/html-project.ts` and
 `demo/src/react-project.ts` generate the page for the selected stream.
 Only the optional examples add files from `examples/`.
