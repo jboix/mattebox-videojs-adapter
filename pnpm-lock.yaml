@@ -66,8 +66,8 @@ importers:
         specifier: ^6.56.2
         version: 6.56.2
       mattebox:
-        specifier: 0.21.4
-        version: 0.21.4
+        specifier: 0.21.5
+        version: 0.21.5
       playwright:
         specifier: ^1.66.0
         version: 1.66.0
@@ -2233,8 +2233,8 @@ packages:
     engines: {node: '>= 16'}
     hasBin: true
 
-  mattebox@0.21.4:
-    resolution: {integrity: sha512-AVfMO5BpNKb9YQ08xB1vQIOPFMmAierPhwfmQBBFsy9fWHKVE6RyZxb3hGqxO7p7TSD1HxtoloFPQJ35R2SW4w==}
+  mattebox@0.21.5:
+    resolution: {integrity: sha512-DzuUWSBhOCl+oua3RaKHQqivQW8ToPxQYoBJ4JD5l1ppv+4MLYvrhbE2KANIAYjCsrDkHQqB5fsgksI9YVdzYA==}
     engines: {node: '>=20.19'}
 
   mdast-util-find-and-replace@3.0.5:
@@ -5370,7 +5370,7 @@ snapshots:
 
   marked@9.1.6: {}
 
-  mattebox@0.21.4: {}
+  mattebox@0.21.5: {}
 
   mdast-util-find-and-replace@3.0.5:
     dependencies:

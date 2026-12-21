@@ -5,4 +5,4 @@ allowBuilds:
 # pnpm holds back a release younger than its minimum age. The engine version
 # this package is built against is exempt.
 minimumReleaseAgeExclude:
-  - mattebox@0.21.4
+  - mattebox@0.21.5
