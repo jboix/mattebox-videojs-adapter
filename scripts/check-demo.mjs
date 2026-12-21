@@ -16,6 +16,12 @@ try {
         new URL(family === 'html' ? 'index.html' : 'react.html', server.resolvedUrls.local[0]).href,
       );
       await page.locator('#status.ok').waitFor();
+      // The skin drives the media only inside a registered player. A build that loses the player leaves the controls without effect.
+      await page.locator('#watch').getByRole('button', { name: 'Play' }).first().click();
+      await page.waitForFunction(() => {
+        const media = document.querySelector('mattebox-video') ?? document.querySelector('video');
+        return media !== null && !media.paused && media.currentTime > 0;
+      });
       assert.equal(await page.locator('#preset').inputValue(), 'full');
       await page.setViewportSize({ width: 375, height: 812 });
       await page.getByRole('button', { name: 'Copy install command' }).click();

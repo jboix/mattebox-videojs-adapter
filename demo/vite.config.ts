@@ -1,11 +1,25 @@
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { packageAlias } from '../test/fixtures/alias.js';
 import { fixtureServer } from '../test/fixtures/server.js';
 
+// The `sideEffects` field of package.json names the preset entries alone, and it covers every
+// file of this repository. An example can register an element when it is imported, as the HTML
+// script registers `<auto-player>`. A build drops such a registration unless a hook says the
+// file has effects, so this plugin says it for every file of `examples/`.
+function keepExamples(): Plugin {
+  return {
+    name: 'keep-examples',
+    transform: {
+      filter: { id: /[\\/]examples[\\/]/ },
+      handler: () => ({ moduleSideEffects: true }),
+    },
+  };
+}
+
 export default defineConfig({
   // The streams of the tests and their license server, served from this origin.
-  plugins: [fixtureServer()],
+  plugins: [fixtureServer(), keepExamples()],
   // The pages import the package by its name, as your code does.
   resolve: { alias: packageAlias },
   build: {
