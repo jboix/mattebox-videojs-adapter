@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" mediaPresentationDuration="PT48S" minBufferTime="PT2S" profiles="urn:mpeg:dash:profile:isoff-live:2011">
+  <Period id="0" start="PT0S">
+    <AdaptationSet id="0" contentType="video" mimeType="video/mp4" segmentAlignment="true" startWithSAP="1" frameRate="24">
+      <SegmentTemplate timescale="1" duration="2" startNumber="0" initialization="init-$RepresentationID$.mp4" media="seg-$RepresentationID$-$Number%03d$.m4s"/>
+      <Representation id="low" codecs="vp09.00.11.08" bandwidth="150000" width="320" height="180"/>
+      <Representation id="mid" codecs="vp09.00.21.08" bandwidth="300000" width="480" height="270"/>
+      <Representation id="top" codecs="vp09.00.21.08" bandwidth="600000" width="640" height="360"/>
+    </AdaptationSet>
+    <AdaptationSet id="1" contentType="audio" mimeType="audio/mp4" lang="en" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="1" duration="2" startNumber="0" initialization="init-$RepresentationID$.mp4" media="seg-$RepresentationID$-$Number%03d$.m4s"/>
+      <Representation id="aud-en" codecs="opus" bandwidth="24000" audioSamplingRate="48000"/>
+    </AdaptationSet>
+    <AdaptationSet id="2" contentType="audio" mimeType="audio/mp4" segmentAlignment="true" startWithSAP="1">
+      <SegmentTemplate timescale="1" duration="2" startNumber="0" initialization="init-$RepresentationID$.mp4" media="seg-$RepresentationID$-$Number%03d$.m4s"/>
+      <Representation id="aud-fr" codecs="opus" bandwidth="24000" audioSamplingRate="48000"/>
+    </AdaptationSet>
+  </Period>
+</MPD>
