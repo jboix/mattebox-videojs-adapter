@@ -179,6 +179,14 @@ describe('the streams of the chooser', () => {
     expect(live('production')).toBe(2);
   });
 
+  it('lists each URL once, and serves the playlists it lists as its own', () => {
+    const urls = streamsOf('production').map((entry) => entry.url);
+    expect(new Set(urls).size).toBe(urls.length);
+    for (const url of urls.filter((each) => each.startsWith('/manifests/'))) {
+      expect(read(`demo/public${url}`)).toMatch(/^#EXTM3U/);
+    }
+  });
+
   it('leaves the local live streams out of the published site, which has no server', () => {
     expect(live('pages')).toBe(0);
     expect(streamsOf('pages')[0]).toBe(streamsOf('production')[0]);

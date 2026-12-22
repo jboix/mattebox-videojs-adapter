@@ -1,5 +1,6 @@
 // The streams of the chooser: public test streams by what they exercise in the
 // engine, and the streams of this repository's tests, which need no network.
+// The public ones are those of the Mattebox player's demo, less what this page has no control for.
 import type { MatteboxSource } from '@mattebox/videojs';
 
 /** License servers by key system, as `source.drm` takes them. */
@@ -7,13 +8,13 @@ export type Drm = NonNullable<MatteboxSource['drm']>;
 
 /** The headings of the chooser, in the order it lists them. */
 export const GROUPS = [
-  'On demand',
-  'Audio and subtitles',
-  'MPEG-TS',
+  'Films',
+  'Seeking and previews',
+  'Tracks and chapters',
   'Live',
   'Low latency',
-  'Discontinuities',
   'DRM',
+  'Formats',
   'Local',
 ] as const;
 
@@ -21,13 +22,13 @@ export type Group = (typeof GROUPS)[number];
 
 /** One line per group on what its streams exercise. */
 export const GROUP_HINTS: Readonly<Record<Group, string>> = {
-  'On demand': 'HLS and DASH, one stream per packager',
-  'Audio and subtitles': 'audio languages, described audio, SDH and forced subtitles',
-  'MPEG-TS': 'needs a preset with ts in its name, or full',
+  Films: 'HLS and DASH, on demand',
+  'Seeking and previews': 'I-frames, and images for the time slider',
+  'Tracks and chapters': 'audio languages, described audio, subtitles, chapters and qualities',
   Live: 'sliding windows and windows that keep their past',
   'Low latency': 'needs a preset with ll in its name, or full, to play near the edge',
-  Discontinuities: 'stitched breaks and periods',
   DRM: 'needs a preset with drm in its name, or full',
+  Formats: 'MPEG-TS, which needs a preset with ts in its name or full, stitched breaks and periods',
   Local: 'the streams of the tests, served by the demo server',
 };
 
@@ -120,69 +121,77 @@ const ALL: readonly StreamEntry[] = [
     tags: ['HTTP 404'],
   },
   {
-    group: 'On demand',
+    group: 'Films',
     label: 'Unified Streaming · Tears of Steel',
     url: 'https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8',
   },
   {
-    group: 'On demand',
+    group: 'Films',
     label: 'DASH-IF · Big Buck Bunny',
     url: 'https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd',
   },
   {
-    group: 'On demand',
+    group: 'Films',
+    label: 'Google · Sintel',
+    url: 'https://storage.googleapis.com/shaka-demo-assets/sintel/dash.mpd',
+    tags: ['subtitles'],
+  },
+  {
+    group: 'Films',
     label: 'SRG SSR · RTS (fr)',
     url: 'https://rts-vod-amd.akamaized.net/ww/14683290/5bb14625-55e0-328c-bb9d-d5be774abd88/master.m3u8',
   },
   {
-    group: 'On demand',
+    group: 'Films',
     label: 'Bitmovin · Art of Motion',
     url: `${BITMOVIN}/m3u8s/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.m3u8`,
   },
   {
-    group: 'On demand',
+    group: 'Films',
     label: 'Bitmovin · Art of Motion',
     url: `${BITMOVIN}/mpds/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.mpd`,
   },
   {
-    group: 'On demand',
-    label: 'DASH-IF livesim · test picture with a trick-mode AdaptationSet',
-    url: 'https://livesim2.dashif.org/vod/testpic_2s/Manifest_trickmode.mpd',
-    tags: ['trick-mode AdaptationSet'],
-  },
-  {
-    group: 'Audio and subtitles',
+    group: 'Seeking and previews',
     label: 'Apple · advanced example, fMP4',
     url: `${APPLE}/img_bipbop_adv_example_fmp4/master.m3u8`,
     tags: ['alternate audio', 'subtitles', 'I-frame playlists'],
   },
   {
-    group: 'Audio and subtitles',
+    group: 'Seeking and previews',
+    label: 'DASH-IF livesim · test picture with a trick-mode AdaptationSet',
+    url: 'https://livesim2.dashif.org/vod/testpic_2s/Manifest_trickmode.mpd',
+    tags: ['trick-mode AdaptationSet'],
+  },
+  {
+    group: 'Seeking and previews',
+    label: 'DASH-IF · Big Buck Bunny, images in the manifest',
+    url: 'https://dash.akamaized.net/akamai/bbb_30fps/bbb_with_tiled_thumbnails.mpd',
+    tags: ['thumbnails'],
+    needs: ['thumbnails'],
+    note: 'Point at the time slider to see the images.',
+  },
+  {
+    group: 'Tracks and chapters',
+    label: 'Apple · advanced example, chapters in the manifest',
+    url: '/manifests/apple-chapters.m3u8',
+    tags: ['chapters', 'alternate audio', 'subtitles'],
+    needs: ['chapters'],
+    note: 'The demo serves this playlist. It adds a chapters file to the Apple example.',
+  },
+  {
+    group: 'Tracks and chapters',
     label: 'Apple · advanced example, forced subtitles and accessible tracks',
     url: '/manifests/apple-accessibility.m3u8',
     tags: ['audio description', 'SDH', 'forced subtitles', 'original audio'],
     note: 'The demo serves this playlist. It adds described audio, SDH and forced subtitle entries that reuse the playlists of the Apple example.',
   },
   {
-    group: 'MPEG-TS',
-    label: 'Apple · bipbop basic',
-    url: `${APPLE}/bipbop_4x3/bipbop_4x3_variant.m3u8`,
-    tags: ['TS', 'CEA-608'],
-    needs: ['ts-transmux'],
-  },
-  {
-    group: 'MPEG-TS',
-    label: 'Apple · advanced example, TS',
-    url: `${APPLE}/img_bipbop_adv_example_ts/master.m3u8`,
-    tags: ['TS', 'alternate audio', 'subtitles', 'I-frame playlists'],
-    needs: ['ts-transmux'],
-  },
-  {
-    group: 'MPEG-TS',
-    label: 'Apple · bipbop 16x9',
-    url: `${APPLE}/bipbop_16x9/bipbop_16x9_variant.m3u8`,
-    tags: ['TS', 'CEA-608', 'I-frame playlists'],
-    needs: ['ts-transmux'],
+    group: 'Tracks and chapters',
+    label: 'Apple · advanced example, every mark of the quality menu',
+    url: '/manifests/apple-marks.m3u8',
+    tags: ['HD', '4K', '8K', 'HDR', 'Dolby Vision'],
+    note: 'The demo serves this playlist. It lists the Apple example under sizes and frame rates it does not have, so the picture does not match the menu.',
   },
   {
     group: 'Live',
@@ -193,21 +202,21 @@ const ALL: readonly StreamEntry[] = [
   {
     group: 'Live',
     label: 'SRG SSR · Couleur 3, audio',
-    url: 'https://stxt-audiostreaming.akamaized.net/hls/live/2117380/couleur3/master.m3u8',
+    url: 'https://stxt5-audiostreaming.akamaized.net/hls/live/20002179/couleur3/master.m3u8',
     tags: ['live', 'DVR', 'audio only'],
-  },
-  {
-    group: 'Live',
-    label: 'Akamai live push · Big Buck Bunny, small window',
-    url: 'https://hls-harbor-livepush.akamaized.net/live_cdn/nsqIStpj8PaG-Ev/emcQJ0pGpremocy/index.m3u8',
-    tags: ['live', 'TS'],
-    needs: ['ts-transmux'],
   },
   {
     group: 'Live',
     label: 'DASH-IF livesim · test picture',
     url: `${LIVESIM}/testpic_2s/Manifest.mpd`,
     tags: ['live'],
+  },
+  {
+    group: 'Live',
+    label: 'DASH-IF livesim · test picture with images in the manifest',
+    url: `${LIVESIM}/testpic_2s/Manifest_thumbs.mpd`,
+    tags: ['live', 'thumbnails'],
+    needs: ['thumbnails'],
   },
   {
     group: 'Live',
@@ -226,18 +235,6 @@ const ALL: readonly StreamEntry[] = [
     label: 'DASH-IF livesim2 · low-latency DASH, 1 s chunks',
     url: `${LIVESIM}/chunkdur_1/ato_7/testpic4_8s/Manifest300.mpd`,
     tags: ['live', 'LL-DASH', 'chunked'],
-  },
-  {
-    group: 'Discontinuities',
-    label: 'Mux · stitched ads, 4 discontinuities',
-    url: 'https://test-streams.mux.dev/dai-discontinuity-deltatre/manifest.m3u8',
-    tags: ['discontinuities'],
-  },
-  {
-    group: 'Discontinuities',
-    label: 'DASH-IF · multi-period, test case 5a',
-    url: 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd',
-    tags: ['multi-period'],
   },
   {
     group: 'DRM',
@@ -270,6 +267,39 @@ const ALL: readonly StreamEntry[] = [
     },
     needs: ['eme-core'],
     note: 'Every browser with EME has ClearKey, so this stream plays where Widevine does not.',
+  },
+  {
+    group: 'Formats',
+    label: 'Apple · bipbop basic',
+    url: `${APPLE}/bipbop_4x3/bipbop_4x3_variant.m3u8`,
+    tags: ['TS', 'CEA-608'],
+    needs: ['ts-transmux'],
+  },
+  {
+    group: 'Formats',
+    label: 'Apple · advanced example, TS',
+    url: `${APPLE}/img_bipbop_adv_example_ts/master.m3u8`,
+    tags: ['TS', 'alternate audio', 'subtitles', 'I-frame playlists'],
+    needs: ['ts-transmux'],
+  },
+  {
+    group: 'Formats',
+    label: 'Apple · bipbop 16x9',
+    url: `${APPLE}/bipbop_16x9/bipbop_16x9_variant.m3u8`,
+    tags: ['TS', 'CEA-608', 'I-frame playlists'],
+    needs: ['ts-transmux'],
+  },
+  {
+    group: 'Formats',
+    label: 'Mux · stitched ads, 4 discontinuities',
+    url: 'https://test-streams.mux.dev/dai-discontinuity-deltatre/manifest.m3u8',
+    tags: ['discontinuities'],
+  },
+  {
+    group: 'Formats',
+    label: 'DASH-IF · multi-period, test case 5a',
+    url: 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd',
+    tags: ['multi-period'],
   },
 ];
 
