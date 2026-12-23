@@ -287,7 +287,7 @@ it('keeps a track child of the component in the video', async () => {
   );
   const element = await until(() => video as HTMLVideoElement | null, 'the video');
   await until(() => element.readyState >= 2, 'the video to have data');
-  expect(element.querySelectorAll('track').length).toBe(1);
+  expect(element.querySelectorAll('track[kind=chapters]').length).toBe(1);
   expect([...element.textTracks].some((each) => each.kind === 'chapters')).toBe(true);
 });
 

@@ -48,19 +48,6 @@ interface Built {
   readonly drm: DrmLink;
 }
 
-/**
- * Runs an engine call that empties the element, then puts the `<track>`
- * children back. Video.js reads a storyboard and chapters from them.
- */
-async function keepingTracks(element: HTMLMediaElement, run: () => Promise<void>): Promise<void> {
-  const tracks = [...element.children].filter((child) => child.localName === 'track');
-  try {
-    await run();
-  } finally {
-    for (const track of tracks) if (track.parentNode === null) element.append(track);
-  }
-}
-
 /** An `emptied` or `loadstart` the adapter dispatches itself, told apart from the element's. */
 class LoadEvent extends Event {}
 
@@ -389,10 +376,8 @@ function withEngine<Base extends MediaClass>(Parent: Base): Base & MatteboxMedia
       this.#loaded = null;
       this.#pending = false;
       this.#child = null;
-      await keepingTracks(held, () => {
-        engine.unload();
-        return engine.detach();
-      });
+      engine.unload();
+      await engine.detach();
     }
 
     /** The engine takes the element. */
@@ -400,7 +385,7 @@ function withEngine<Base extends MediaClass>(Parent: Base): Base & MatteboxMedia
       // An adapter that detached this element in the same task has not let go of it yet.
       const holder = holders.get(element);
       if (holder !== undefined && holder !== this) void holder.#lifecycle.run();
-      await keepingTracks(element, () => engine.attach(element));
+      await engine.attach(element);
       this.#held = element;
       holders.set(element, this);
     }

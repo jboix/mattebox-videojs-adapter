@@ -122,7 +122,6 @@ stays loaded.
 
 ## Children of the video
 
-- The engine empties the `<video>` when it attaches. The adapter puts `<track>` children back.
 - The engine refuses a `<video>` with a `src` attribute or a `<source>` child.
 - The element and the component keep `<source>` children out of the `<video>`. The adapter receives them as data.
 - A `<video>` you attach to an adapter yourself must have no `<source>` child.

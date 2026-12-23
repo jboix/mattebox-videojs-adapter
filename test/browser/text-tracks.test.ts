@@ -87,8 +87,8 @@ it('lists only the tracks of the new source after a source change', async () => 
     'one subtitle track in the store',
   );
   expect(listed(page)).toEqual([['subtitles', 'English', 'en']]);
-  // The native tracks of the first source are still on the element.
-  expect(page.video.textTracks.length).toBeGreaterThan(1);
+  // The engine took the native tracks of the first source off the element.
+  expect([...page.video.textTracks].map((track) => track.label)).toEqual(['mattebox:subs:English']);
 });
 
 it('leaves out forced tracks and reports a track for the hard of hearing as captions', async () => {
