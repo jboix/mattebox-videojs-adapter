@@ -1,0 +1,1 @@
+import e from"./full-BDldPW1g.js";import{t}from"./html-Bz3_VUd6.js";var n=t({stages:()=>e.stages()});export{n as MatteboxVideoElement};
