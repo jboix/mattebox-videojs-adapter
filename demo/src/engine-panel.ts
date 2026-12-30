@@ -48,12 +48,9 @@ function trackName(track: Track): string {
 
 /** The active track of a type and how many the engine can select, such as `English, 1 of 3`. */
 function tracks(engine: Mattebox, type: 'audio' | 'text', none: string): string {
-  const selectable = engine.tracks.available.filter(
-    (track) => track.contentType === type && engine.tracks.selectable(track.id),
-  );
-  if (selectable.length === 0) return 'none in the stream';
-  const active = engine.tracks.active(type);
-  return `${active === null ? none : trackName(active)}, ${selectable.length} to choose from`;
+  const { available, active } = engine.tracks[type];
+  if (available.length === 0) return 'none in the stream';
+  return `${active === null ? none : trackName(active)}, ${available.length} to choose from`;
 }
 
 /** Seconds of media after the playhead in the range that holds it. */

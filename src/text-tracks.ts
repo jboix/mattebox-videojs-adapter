@@ -39,15 +39,9 @@ export function createTextTrackView(): TextTrackView {
   // One view per native track, so Video.js can compare tracks by identity.
   const views = new WeakMap<TextTrack, TextTrack>();
 
-  function engineTracks(): Track[] {
-    return engine?.tracks.available.filter((track) => track.contentType === 'text') ?? [];
-  }
-
   /** The engine's tracks a captions menu lists. A forced track is never a menu entry. */
   function offered(): Track[] {
-    return engineTracks().filter(
-      (track) => track.forced !== true && engine?.tracks.selectable(track.id),
-    );
+    return engine?.tracks.text.available.filter((track) => track.forced !== true) ?? [];
   }
 
   function labelOf(id: string): string {
@@ -64,7 +58,7 @@ export function createTextTrackView(): TextTrackView {
   function viewOf(track: TextTrack, id: string): TextTrack {
     let view = views.get(track);
     if (view === undefined) {
-      const source = (): Track | undefined => engineTracks().find((each) => each.id === id);
+      const source = (): Track | undefined => offered().find((each) => each.id === id);
       view = new Proxy(track, {
         get(target, key) {
           if (key === 'id') return id;

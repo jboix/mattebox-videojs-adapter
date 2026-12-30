@@ -183,13 +183,13 @@ it('drives quality, audio and subtitles from the store actions', async () => {
   await until(() => engine.quality.pinned === null, 'the engine to release the pin');
 
   state.selectAudioTrack('aud:French');
-  await until(() => engine.tracks.active('audio')?.id === 'aud:French', 'the French audio track');
+  await until(() => engine.tracks.audio.active?.id === 'aud:French', 'the French audio track');
 
   await until(() => app.store.state.textTrackList.length === 3, 'three subtitle tracks');
   state.selectSubtitlesTrack('subs:Français');
-  await until(() => engine.tracks.active('text')?.id === 'subs:Français', 'the French subtitles');
+  await until(() => engine.tracks.text.active?.id === 'subs:Français', 'the French subtitles');
   state.selectSubtitlesTrack(null);
-  await until(() => engine.tracks.active('text') === null, 'no subtitles');
+  await until(() => engine.tracks.text.active === null, 'no subtitles');
 });
 
 it('loads a new src prop in the same adapter and engine', async () => {

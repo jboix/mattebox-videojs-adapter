@@ -43,7 +43,7 @@ it('selects in the engine the track the player selects, and playback goes on', a
   await page.state.play();
   page.state.selectAudioTrack('aud:French');
   await until(
-    () => page.engine.tracks.active('audio')?.id === 'aud:French',
+    () => page.engine.tracks.audio.active?.id === 'aud:French',
     'the engine to play the French track',
   );
   const before = page.video.currentTime;
@@ -54,9 +54,9 @@ it('selects in the engine the track the player selects, and playback goes on', a
 it('shows a track selected on the engine as the enabled track', async () => {
   const page = mount(`src="${STREAMS.hls}"`);
   await ready(page);
-  page.engine.tracks.select('aud:French');
+  page.engine.tracks.audio.select('aud:French');
   await until(() => enabled(page) === 'aud:French', 'the store to enable the French track');
-  page.engine.tracks.select('aud:English');
+  page.engine.tracks.audio.select('aud:English');
   await until(() => enabled(page) === 'aud:English', 'the store to enable the English track');
 });
 

@@ -29,9 +29,7 @@ export function bridgeAudioTracks(host: MediaAudioTrackCapability, engine: Matte
   }
 
   function sync(): void {
-    const offer = engine.tracks.available.filter(
-      (track) => track.contentType === 'audio' && engine.tracks.selectable(track.id),
-    );
+    const offer = engine.tracks.audio.available;
     const ids = offer.map((track) => track.id);
     if (!deepEqual(ids, listed)) {
       listed = ids;
@@ -41,16 +39,16 @@ export function bridgeAudioTracks(host: MediaAudioTrackCapability, engine: Matte
         host.addAudioTrack(audioKind(track, label !== ''), label, track.lang ?? '').id = track.id;
       }
     }
-    const active = engine.tracks.active('audio')?.id;
+    const active = engine.tracks.audio.active?.id;
     for (const track of host.audioTracks) track.enabled = track.id === active;
   }
 
   // `enabled` is not exclusive: the newly enabled track wins over the playing one.
   function pick(): void {
-    const active = engine.tracks.active('audio')?.id;
+    const active = engine.tracks.audio.active?.id;
     const enabled = [...host.audioTracks].filter((track) => track.enabled);
     const picked = enabled.find((track) => track.id !== active) ?? enabled[0];
-    if (picked?.id !== undefined && picked.id !== active) engine.tracks.select(picked.id);
+    if (picked?.id !== undefined && picked.id !== active) engine.tracks.audio.select(picked.id);
     // The engine's answer decides the flags, also when it refused the pick.
     sync();
   }

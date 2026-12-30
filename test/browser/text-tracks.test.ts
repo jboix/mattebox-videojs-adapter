@@ -22,7 +22,7 @@ const listed = (page: Page): string[][] =>
   page.state.textTrackList.map((track) => [track.kind, track.label, track.language]);
 const showing = (page: Page): string | null =>
   page.state.textTrackList.find((track) => track.mode === 'showing')?.id ?? null;
-const engineText = (page: Page): string | null => page.engine.tracks.active('text')?.id ?? null;
+const engineText = (page: Page): string | null => page.engine.tracks.text.active?.id ?? null;
 
 it('lists the subtitles with the names and languages of the manifest, in its order', async () => {
   const page = mount(`src="${STREAMS.hls}"`);
@@ -71,9 +71,9 @@ it('shows a track selected or deselected on the engine', async () => {
   const page = mount(`src="${STREAMS.hls}"`);
   await ready(page);
   await until(() => page.state.textTrackList.length === 3, 'three subtitle tracks in the store');
-  page.engine.tracks.select('subs:Français');
+  page.engine.tracks.text.select('subs:Français');
   await until(() => showing(page) === 'subs:Français', 'the store to show the French track');
-  page.engine.tracks.deselect('text');
+  page.engine.tracks.text.off();
   await until(() => showing(page) === null, 'the store to show no track');
 });
 
@@ -95,7 +95,7 @@ it('leaves out forced tracks and reports a track for the hard of hearing as capt
   const page = mount(`src="${STREAMS.accessibility}"`);
   await ready(page);
   await until(() => page.state.textTrackList.length > 0, 'subtitle tracks in the store');
-  const forced = page.engine.tracks.available.filter((track) => track.forced === true);
+  const forced = page.engine.tracks.text.available.filter((track) => track.forced === true);
   expect(forced.map((track) => track.name)).toEqual(['English forced', 'French forced']);
   expect(listed(page)).toEqual([
     ['subtitles', 'English', 'en'],
@@ -153,7 +153,7 @@ it('numbers two subtitle tracks that have no name and no language', () => {
     { id: 'second', contentType: 'text' },
   ];
   const engine = {
-    tracks: { available: tracks, selectable: () => true },
+    tracks: { text: { available: tracks } },
     on: () => () => {},
   } as unknown as Mattebox;
   const video = bareVideo();

@@ -72,8 +72,8 @@ Some engine calls change what the adapter tracks. Use the element for them.
 | `engine.load()`, `engine.unload()`   | `src` and `source` of the element       |
 | `engine.attach()`, `engine.detach()` | The element in the page, or the adapter |
 
-`engine.quality.pin()`, `engine.quality.auto()`, `engine.tracks.select()`
-and `engine.tracks.deselect()` are safe. The menus of Video.js follow them.
+`engine.quality.pin()`, `engine.quality.auto()`, `engine.tracks.audio.select()`,
+`engine.tracks.text.select()` and `engine.tracks.text.off()` are safe. The menus of Video.js follow them.
 
 ## Example
 
