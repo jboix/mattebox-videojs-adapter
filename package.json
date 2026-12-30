@@ -1,6 +1,6 @@
 {
   "name": "@mattebox/videojs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Video.js 10 media element and adapter for the Mattebox engine.",
   "keywords": [
     "videojs",
