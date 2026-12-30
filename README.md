@@ -96,7 +96,7 @@ lists every preset and shows how to name your own stages.
 
 ## Requirements
 
-- Video.js 10.9 and Mattebox 0.23. They are peer dependencies, so your app decides their versions.
+- Video.js 10.9 and Mattebox 0.23 or newer. They are peer dependencies, so your app decides their versions.
 - React 18 or 19, for the React entries.
 - Chrome and Edge 111, Firefox 121, and Safari 16.4 on macOS and iPadOS.
 - iOS 17.1 for Safari on iPhone. The engine needs Media Source Extensions.
